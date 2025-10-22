@@ -1,5 +1,13 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, Image, StyleSheet, Alert } from "react-native";
+import { 
+  View, 
+  Text, 
+  TextInput, 
+  TouchableOpacity, 
+  Image, 
+  StyleSheet, 
+  Alert } 
+  from "react-native";
 import { useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 
@@ -37,7 +45,7 @@ export default function AddDish() {
       image,
     };
 
-    // Send dish as param to Home
+    // Sends dish item Home screen
     router.push(`/Home?newDish=${encodeURIComponent(JSON.stringify(newDish))}`);
   };
 
@@ -60,12 +68,35 @@ export default function AddDish() {
     </View>
   );
 }
-
+// styling
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: "#bfbfbf" },
-  title: { fontSize: 20, fontWeight: "bold", marginBottom: 15, textAlign: "center" },
-  imageBox: { width: 150, height: 120, backgroundColor: "#eee", alignSelf: "center", justifyContent: "center", alignItems: "center", marginBottom: 15, borderRadius: 10 },
-  imagePreview: { width: "100%", height: "100%", borderRadius: 10 },
-  input: { backgroundColor: "#fff", padding: 8, marginBottom: 15, borderRadius: 5 },
-  addBtn: { backgroundColor: "green", padding: 15, borderRadius: 20, alignItems: "center" },
+  container: 
+  { flex: 1, 
+    padding: 20, 
+    backgroundColor: "#bfbfbf" },
+  title: 
+  { fontSize: 20, 
+    fontWeight: "bold", 
+    marginBottom: 15, 
+    textAlign: "center" },
+  imageBox: 
+  { width: 150, 
+    height: 120, 
+    backgroundColor: "#eee", 
+    alignSelf: "center", 
+    justifyContent: "center", 
+    alignItems: "center", marginBottom: 15, 
+    borderRadius: 10 },
+  imagePreview: 
+  { width: "100%", 
+    height: "100%", 
+    borderRadius: 10 },
+  input: 
+  { backgroundColor: "#fff", 
+    padding: 8, marginBottom: 15, 
+    borderRadius: 5 },
+  addBtn: 
+  { backgroundColor: "green", 
+    padding: 15, borderRadius: 20, 
+    alignItems: "center" },
 });

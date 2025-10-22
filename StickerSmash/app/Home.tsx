@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, FlatList, TouchableOpacity, Image, StyleSheet } from "react-native";
+import { 
+  View, 
+  Text, 
+  FlatList, 
+  TouchableOpacity, 
+  Image, 
+  StyleSheet } 
+  from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 
 export default function Home() {
@@ -17,17 +24,18 @@ export default function Home() {
     },
   ]);
 
-  // Check if AddDish sent a new dish
+  // Checks if AddDish sent a new dish
   useEffect(() => {
     if (params?.newDish) {
       const newDish = JSON.parse(params.newDish as string);
-      // Avoid adding duplicate if Home remounts
+     
       if (!dishes.find((d) => d.id === newDish.id)) {
         setDishes((prev) => [...prev, newDish]);
       }
     }
   }, [params.newDish]);
 
+//adds number of dishes added to menu
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Menu Dishes</Text>
@@ -56,12 +64,32 @@ export default function Home() {
     </View>
   );
 }
-
+// styling
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: "#bfbfbf" },
-  title: { fontSize: 22, fontWeight: "bold", textAlign: "center", marginBottom: 10 },
-  countText: { textAlign: "center", marginBottom: 15 },
-  card: { flex: 1, backgroundColor: "#fff", padding: 10, margin: 5, borderRadius: 10 },
-  dishImage: { width: "100%", height: 100, borderRadius: 8, marginBottom: 5 },
-  addBtn: { backgroundColor: "green", padding: 15, marginTop: 20, borderRadius: 20, alignItems: "center" },
+  container:
+   { flex: 1,
+     padding: 20, 
+     backgroundColor: "#bfbfbf" },
+  title: 
+  { fontSize: 22, 
+    fontWeight: "bold", 
+    textAlign: "center", 
+    marginBottom: 10 },
+  countText: 
+  { textAlign: "center",
+    marginBottom: 15 },
+  card: 
+  { flex: 1, 
+    backgroundColor: "#fff", 
+    padding: 10, margin: 5, 
+    borderRadius: 10 },
+  dishImage: 
+  { width: "100%", 
+    height: 100, 
+    borderRadius: 8, 
+    marginBottom: 5 },
+  addBtn: 
+  { backgroundColor: "green", 
+    padding: 15, marginTop: 20, 
+    borderRadius: 20, alignItems: "center" },
 });

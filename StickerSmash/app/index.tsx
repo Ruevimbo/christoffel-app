@@ -38,6 +38,8 @@ export default function Index() {
         justifyContent: "center",
         padding: 20,
       }}
+
+      //logo
     >
       <Image
         source={{
@@ -142,6 +144,8 @@ export default function Index() {
             backgroundColor: "red",
           }}
           onPress={handleTryAgain}
+
+          // first button
         >
           <Text style={{ color: "#fff", fontWeight: "bold" }}>Try Again</Text>
         </TouchableOpacity>
@@ -156,6 +160,8 @@ export default function Index() {
             backgroundColor: "green",
           }}
           onPress={handleLogin}
+
+          //second button
         >
           <Text style={{ color: "#fff", fontWeight: "bold" }}>GO!</Text>
         </TouchableOpacity>
